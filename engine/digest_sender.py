@@ -192,8 +192,9 @@ def send_daily_digest(
     msg.set_content(plain_body)
     msg.add_alternative(html_body, subtype="html")
     raw_b64 = base64.urlsafe_b64encode(msg.as_bytes()).decode("ascii")
-    service.users().messages().send(userId="me", body={"raw": raw_b64}).execute()
-    print(f"[DONE] Sent digest to {to_email} ({len(rows)} roles).")
+    res = service.users().messages().send(userId="me", body={"raw": raw_b64}).execute()
+    msg_id = res.get("id", "")
+    print(f"[DONE] Sent Daily Apply Queue digest -> {to_email} | roles={len(rows)} | message_id={msg_id}")
     return subject, len(rows)
 
 

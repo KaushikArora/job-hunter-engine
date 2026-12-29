@@ -152,68 +152,69 @@ def main() -> int:
         f"[INFO] Eligible READY_TO_SEND rows after {args.cooldown_days}d per-recipient guard: "
         f"{len(eligible)} (skipped={skipped_cooldown}, limit={args.limit})"
     )
+    processed = 0
 
     if not eligible:
         ready_no_email = sum(1 for r in rows if r.get("status") == "READY_TO_SEND" and not (r.get("contact_email") or "").strip())
         shortlisted_no_pdf = sum(1 for r in rows if r.get("status") == "SHORTLISTED")
         print(f"[INFO] Nothing to send yet. (READY_TO_SEND missing email: {ready_no_email} | SHORTLISTED without compiled PDF: {shortlisted_no_pdf})")
-        return 0
+    else:
+        service = None
+        if not args.dry_run:
+            try:
+                service = build_gmail_service()
+            except Exception as exc:
+                print(f"[ERROR] Gmail auth failed: {exc}", file=sys.stderr)
+                service = None
 
-    service = None
-    if not args.dry_run:
-        try:
-            service = build_gmail_service()
-        except Exception as exc:
-            print(f"[ERROR] Gmail auth failed: {exc}", file=sys.stderr)
-            return 1
+        if args.dry_run or service is not None:
+            for row in eligible[: args.limit]:
+                draft_json = _find_draft_json(row, DRAFTS_DIR)
+                if not draft_json:
+                    print(f"[SKIP] Missing structured draft JSON for [{row.get('job_id')}]")
+                    continue
 
-    processed = 0
-    for row in eligible[: args.limit]:
-        draft_json = _find_draft_json(row, DRAFTS_DIR)
-        if not draft_json:
-            print(f"[SKIP] Missing structured draft JSON for [{row.get('job_id')}]")
-            continue
+                payload = json.loads(draft_json.read_text(encoding="utf-8"))
+                to_email = row["contact_email"].strip()
+                subject = payload.get("subject", f"{row.get('title')} at {row.get('company')}")
+                body = payload.get("body", "")
+                pdf_path = Path(row["tailored_pdf_path"])
 
-        payload = json.loads(draft_json.read_text(encoding="utf-8"))
-        to_email = row["contact_email"].strip()
-        subject = payload.get("subject", f"{row.get('title')} at {row.get('company')}")
-        body = payload.get("body", "")
-        pdf_path = Path(row["tailored_pdf_path"])
+                if args.dry_run:
+                    print(f"  [DRY-RUN] Would {args.mode} -> {to_email} | '{subject}' | attach={pdf_path.name}")
+                    processed += 1
+                    continue
 
-        if args.dry_run:
-            print(f"  [DRY-RUN] Would {args.mode} -> {to_email} | '{subject}' | attach={pdf_path.name}")
-            processed += 1
-            continue
+                if processed > 0 and args.mode == "send":
+                    delay = random.randint(120, 300)
+                    print(f"[INFO] Sleeping {delay}s before next live send for deliverability...")
+                    time.sleep(delay)
 
-        if processed > 0 and args.mode == "send":
-            delay = random.randint(120, 300)
-            print(f"[INFO] Sleeping {delay}s before next live send for deliverability...")
-            time.sleep(delay)
-
-        try:
-            thread_id, msg_id = send_or_draft_email(
-                service=service,
-                to_email=to_email,
-                subject=subject,
-                body=body,
-                attachment_path=pdf_path,
-                mode=args.mode,
-            )
-            row["gmail_thread_id"] = thread_id
-            row["gmail_message_id"] = msg_id
-            row["sent_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            row["followup_count"] = "0"
-            row["status"] = "SENT" if args.mode == "send" else "DRAFTED"
-            processed += 1
-            print(f"  [{'SENT' if args.mode == 'send' else 'DRAFTED'}] {row.get('company')} -> {to_email} (thread={thread_id})")
-        except Exception as exc:
-            print(f"  [ERROR] Failed for [{row.get('job_id')}]: {exc}", file=sys.stderr)
+                try:
+                    thread_id, msg_id = send_or_draft_email(
+                        service=service,
+                        to_email=to_email,
+                        subject=subject,
+                        body=body,
+                        attachment_path=pdf_path,
+                        mode=args.mode,
+                    )
+                    row["gmail_thread_id"] = thread_id
+                    row["gmail_message_id"] = msg_id
+                    row["sent_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                    row["followup_count"] = "0"
+                    row["status"] = "SENT" if args.mode == "send" else "DRAFTED"
+                    processed += 1
+                    print(f"  [{'SENT' if args.mode == 'send' else 'DRAFTED'}] {row.get('company')} -> {to_email} (thread={thread_id})")
+                except Exception as exc:
+                    print(f"  [ERROR] Failed for [{row.get('job_id')}]: {exc}", file=sys.stderr)
 
     if not args.dry_run and processed > 0:
         _save_rows(args.tracker, rows)
 
     print(f"[DONE] Processed {processed} outreach item(s).")
 
+    print("\n=== [Stage 6: Daily Apply Queue Digest] ===")
     if args.send_digest:
         try:
             send_daily_digest(
@@ -224,6 +225,9 @@ def main() -> int:
             )
         except Exception as exc:
             print(f"[ERROR] Daily digest failed: {exc}", file=sys.stderr)
+            return 1
+    else:
+        print("[INFO] Skipped (pass --send-digest to email yourself the Daily Apply Queue).")
 
     return 0
 

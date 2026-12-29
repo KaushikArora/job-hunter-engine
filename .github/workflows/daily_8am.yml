@@ -58,6 +58,7 @@ jobs:
 
       - name: Run daily ingestion, matching, PDF compile, outreach & digest
         env:
+          PYTHONUNBUFFERED: "1"
           HUNTER_API_KEY: ${{ secrets.HUNTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
           OUTREACH_MODE: ${{ github.event.inputs.mode || 'draft' }}

@@ -58,12 +58,25 @@ def fetch_greenhouse_board(board: Dict, targets: Dict, blacklist: Dict, timeout:
     return records
 
 
-def fetch_lever_board(board: Dict, targets: Dict, blacklist: Dict, timeout: int = 12) -> List[JobRecord]:
+def fetch_lever_board(board: Dict, targets: Dict, blacklist: Dict, timeout: int = 30) -> List[JobRecord]:
     slug = board["slug"]
     company = board["company"]
     url = f"https://api.lever.co/v0/postings/{slug}?mode=json"
-    resp = requests.get(url, headers=_HEADERS, timeout=timeout)
-    resp.raise_for_status()
+    lever_timeout = max(timeout, 30)
+    last_exc: Exception | None = None
+    resp = None
+    for attempt in range(2):
+        try:
+            resp = requests.get(url, headers=_HEADERS, timeout=lever_timeout)
+            resp.raise_for_status()
+            break
+        except Exception as exc:
+            last_exc = exc
+            if attempt == 0:
+                continue
+            raise last_exc
+    if resp is None:
+        return []
     postings = resp.json()
     if not isinstance(postings, list):
         return []
