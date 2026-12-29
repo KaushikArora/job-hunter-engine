@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "source_note": "Copy to config/profile.json and fill in your own details. Never commit profile.json to a public repo.",
+  "candidate": {
+    "name": "Alex Rivera",
+    "email": "alex.rivera@example.com",
+    "phone": "+1 555-010-0199",
+    "linkedin": "https://linkedin.com/in/alex-rivera-example",
+    "github": "https://github.com/alexrivera-example",
+    "location_preference": ["Remote", "India", "Bengaluru", "Hyderabad", "Pune", "Hybrid"],
+    "availability": "Available for entry-level / internship roles"
+  },
+  "education": {
+    "degree": "B.S. Computer Science",
+    "institution": "Example Institute of Technology",
+    "period": "Aug 2023 – Expected 2027",
+    "cgpa": 8.5,
+    "class_12": "92%, Example High School (2023)",
+    "class_10": "90%"
+  },
+  "target_roles": [
+    "SDE",
+    "Data Analyst",
+    "Business Analyst",
+    "Product Manager"
+  ],
+  "core_skills": {
+    "languages": ["Python", "Java", "SQL", "TypeScript", "JavaScript"],
+    "frameworks_backend": ["Spring Boot", "FastAPI", "Node.js", "REST APIs"],
+    "frameworks_frontend": ["React.js", "Vite"],
+    "databases_and_cache": ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Kafka"],
+    "data_bi_analytics": ["SQL", "pandas", "NumPy", "Excel", "ETL", "Cohort Analysis"],
+    "cloud_devops_testing": ["Docker", "Git", "GitHub Actions (CI/CD)", "AWS", "JUnit"],
+    "business_and_product": ["Requirements Analysis", "Process Improvement", "Agile Sprints"]
+  },
+  "experience": [
+    {
+      "company": "Example Corp",
+      "role": "Software Engineering Intern",
+      "period": "Jun 2026 – Aug 2026",
+      "location": "Remote",
+      "tech": ["Java", "Spring Boot", "React", "SQL"],
+      "highlights": [
+        "Shipped backend REST APIs and frontend features across 8-week Agile CI/CD sprints.",
+        "Optimized SQL queries to reduce average API latency across core user workflows."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "StreamOps — Real-Time Telemetry Pipeline",
+      "tracks": ["SDE", "Data Analyst"],
+      "tech": ["Python", "FastAPI", "PostgreSQL", "Redis", "Kafka", "Docker"],
+      "highlights": [
+        "Built an event-driven log ingestion pipeline via Kafka into PostgreSQL with Redis caching.",
+        "Containerized services with Docker and added automated CI checks via GitHub Actions."
+      ]
+    },
+    {
+      "name": "AuthCore — Enterprise Access Governance API",
+      "tracks": ["SDE", "Product Manager"],
+      "tech": ["Java", "Spring Boot", "PostgreSQL", "Redis", "JUnit"],
+      "highlights": [
+        "Designed a multi-entity backend exposing 40+ REST APIs for RBAC and audit logging.",
+        "Added JWT auth, encrypted secrets management, and JUnit integration tests."
+      ]
+    },
+    {
+      "name": "MetricHub — Customer Cohort & Analytics Workbench",
+      "tracks": ["Data Analyst", "Business Analyst"],
+      "tech": ["Python", "pandas", "SQL", "React.js"],
+      "highlights": [
+        "Automated ETL pipelines computing cohort retention, AOV, and churn scores.",
+        "Built role-based KPI dashboards with automated spreadsheet report exports."
+      ]
+    }
+  ],
+  "leadership": [
+    "President, CS Society (2025 – 2026): Led 100+ members across 5 technical events."
+  ],
+  "certifications": [
+    "Cloud Fundamentals Associate"
+  ]
+}

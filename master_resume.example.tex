@@ -1,0 +1,132 @@
+%-------------------------
+% Example Master Resume — Copy to master_resume.tex and customize.
+% Clean Jake's Resume / ATS-100 single-page template (Overleaf & Tectonic safe).
+% Keep %% SKILLS_START/END %% and %% PROJECT_START/END %% markers intact.
+%-------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[top=0.36in, bottom=0.36in, left=0.45in, right=0.45in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+\urlstyle{same}
+
+\titlespacing*{\section}{0pt}{4.5pt}{2pt}
+\titleformat{\section}{
+  \scshape\raggedright\normalsize\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{0.5pt}]
+
+\setlist[itemize]{leftmargin=0.15in, itemsep=0.8pt, topsep=1.5pt, parsep=0pt, partopsep=0pt}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{1pt}
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    {\small\textbf{#1}} & {\small #2} \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\par\vspace{0.5pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \vspace{1pt}
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    {\small #1} & {\small #2} \\
+  \end{tabular*}\par\vspace{0.5pt}
+}
+
+\begin{document}
+
+%----------HEADER----------
+\begin{center}
+  {\Huge \scshape \textbf{Alex Rivera}} \\[3pt]
+  \small
+  +1 555-010-0199 $|$
+  \href{mailto:alex.rivera@example.com}{\underline{alex.rivera@example.com}} $|$
+  \href{https://linkedin.com/in/alex-rivera-example}{\underline{linkedin.com/in/alex-rivera-example}} $|$
+  \href{https://github.com/alexrivera-example}{\underline{github.com/alexrivera-example}}
+\end{center}
+\vspace{-8pt}
+
+%----------SUMMARY----------
+\section{Summary}
+\small
+Final-year Computer Science student building backend REST APIs, data pipelines, KPI dashboards, and workflow automation using Python, Java, SQL, and React.
+
+%----------EDUCATION----------
+\section{Education}
+\resumeSubheading
+  {Example Institute of Technology}{City, Country}
+  {B.S. Computer Science $|$ CGPA: 8.50/10}{Aug 2023 -- Expected 2027}
+{\small \textbf{Example High School} -- Grade XII: 92\% (2023)}\par
+
+%----------EXPERIENCE----------
+\section{Experience}
+\resumeSubheading
+  {Example Corp}{Remote}
+  {Software Engineering Intern}{Jun 2026 -- Aug 2026}
+\begin{itemize}\small
+  \item Shipped production features across Java/Spring Boot, React, and SQL in 8-week Agile CI/CD sprints.
+  \item Tuned SQL queries to lower API latency and automated unit/integration test suites.
+\end{itemize}
+
+%----------PROJECTS----------
+\section{Projects}
+
+%% PROJECT_START: StreamOps %%
+\resumeProjectHeading
+  {\textbf{StreamOps -- Real-Time Telemetry Pipeline} $|$ \emph{Python, FastAPI, PostgreSQL, Redis, Kafka, Docker}}
+  {\href{https://github.com/alexrivera-example}{\underline{GitHub}}}
+\begin{itemize}\small
+  \item Built an event-driven log ingestion pipeline via Kafka into PostgreSQL with Redis caching for low-latency analytics.
+  \item Containerized services with Docker and automated CI checks via GitHub Actions.
+\end{itemize}
+\vspace{1.5pt}
+%% PROJECT_END: StreamOps %%
+
+%% PROJECT_START: AuthCore %%
+\resumeProjectHeading
+  {\textbf{AuthCore -- Enterprise Access Governance API} $|$ \emph{Java, Spring Boot, PostgreSQL, Redis, JUnit}}
+  {\href{https://github.com/alexrivera-example}{\underline{GitHub}}}
+\begin{itemize}\small
+  \item Designed a multi-entity backend exposing 40+ REST APIs for RBAC, MFA, and audit logging.
+  \item Added JWT authentication, encrypted secrets handling, and JUnit integration test coverage.
+\end{itemize}
+\vspace{1.5pt}
+%% PROJECT_END: AuthCore %%
+
+%% PROJECT_START: MetricHub %%
+\resumeProjectHeading
+  {\textbf{MetricHub -- Customer Cohort \& Analytics Workbench} $|$ \emph{Python, pandas, SQL, React.js}}
+  {\href{https://github.com/alexrivera-example}{\underline{GitHub}}}
+\begin{itemize}\small
+  \item Automated an ETL pipeline computing cohort retention, AOV, and churn scores across transactional tables.
+  \item Built role-based KPI dashboards with automated spreadsheet report exports.
+\end{itemize}
+\vspace{1.5pt}
+%% PROJECT_END: MetricHub %%
+
+%----------TECHNICAL SKILLS----------
+\section{Technical Skills}
+{\small
+%% SKILLS_START %%
+\textbf{Languages \& Web:} Python, Java, SQL, TypeScript, JavaScript, Spring Boot, FastAPI, Node.js, React.js, REST APIs \\
+\textbf{Data \& Analytics:} PostgreSQL, MySQL, MongoDB, Redis, Kafka, pandas, NumPy, Excel, ETL, Cohort Analysis \\
+\textbf{Cloud \& DevOps:} Docker, Git, GitHub Actions (CI/CD), AWS, JUnit
+%% SKILLS_END %%
+}
+
+%----------LEADERSHIP & CERTIFICATIONS----------
+\section{Leadership \& Certifications}
+\begin{itemize}\small
+  \item \textbf{President, CS Society (2025 -- 2026):} Led 100+ members across 5 technical events.
+  \item \textbf{Certifications:} Cloud Fundamentals Associate
+\end{itemize}
+
+\end{document}

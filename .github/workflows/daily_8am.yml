@@ -1,0 +1,83 @@
+name: Daily 8AM Job Hunter
+
+on:
+  schedule:
+    # 02:30 UTC == 08:00 AM IST daily
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Gmail outreach mode'
+        required: true
+        default: 'draft'
+        type: choice
+        options:
+          - draft
+          - send
+
+permissions:
+  contents: write
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout private repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Tectonic (x86_64 Linux)
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          sudo mv tectonic /usr/local/bin/tectonic
+          tectonic --version
+
+      - name: Decode Gmail OAuth secrets
+        env:
+          GMAIL_CREDENTIALS_B64: ${{ secrets.GMAIL_CREDENTIALS_B64 }}
+          GMAIL_TOKEN_B64: ${{ secrets.GMAIL_TOKEN_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GMAIL_CREDENTIALS_B64}" ] || [ -z "${GMAIL_TOKEN_B64}" ]; then
+            echo "Missing GMAIL_CREDENTIALS_B64 or GMAIL_TOKEN_B64 secret."
+            exit 1
+          fi
+          echo "${GMAIL_CREDENTIALS_B64}" | base64 --decode > credentials.json
+          echo "${GMAIL_TOKEN_B64}" | base64 --decode > token.json
+
+      - name: Run daily ingestion, matching, PDF compile, outreach & digest
+        env:
+          HUNTER_API_KEY: ${{ secrets.HUNTER_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
+          OUTREACH_MODE: ${{ github.event.inputs.mode || 'draft' }}
+        run: |
+          python run_daily.py --mode "${OUTREACH_MODE}" --limit 15 --send-digest
+          python followup.py --mode "${OUTREACH_MODE}"
+
+      - name: Remove decoded secrets before commit
+        if: always()
+        run: rm -f credentials.json token.json
+
+      - name: Commit updated tracker and contact queue
+        run: |
+          set -euo pipefail
+          git config user.name "job-hunter-bot"
+          git config user.email "actions@github.com"
+          git add -f data/jobs_tracker.csv data/find_contacts_today.md
+          if git diff --cached --quiet; then
+            echo "No tracker changes to commit."
+          else
+            git commit -m "chore: daily 8AM tracker update ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi

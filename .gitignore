@@ -1,0 +1,29 @@
+# Secrets & OAuth tokens
+credentials.json
+token.json
+.env
+
+# Personal resume, profile & compiled outputs
+*.pdf
+master_resume.tex
+config/profile.json
+
+# Live runtime tracking data
+data/jobs_tracker.csv
+data/tailored_resumes/*
+data/outreach_drafts/*
+data/find_contacts_today.md
+!data/tailored_resumes/.gitkeep
+!data/outreach_drafts/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz

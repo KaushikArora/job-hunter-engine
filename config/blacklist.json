@@ -1,0 +1,12 @@
+{
+  "blacklisted_companies": [],
+  "blacklisted_keywords": [
+    "unpaid",
+    "commission only",
+    "telecaller",
+    "bpo",
+    "voice process",
+    "cold calling only"
+  ],
+  "notes": "Add company names (case-insensitive substring match) to skip during Stage 1 ingestion."
+}

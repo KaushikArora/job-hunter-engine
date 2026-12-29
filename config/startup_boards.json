@@ -1,0 +1,33 @@
+{
+  "boards": [
+    {"company": "Razorpay", "ats": "greenhouse", "slug": "razorpaysoftwareprivatelimited", "enabled": true},
+    {"company": "Stripe", "ats": "greenhouse", "slug": "stripe", "enabled": true},
+    {"company": "GitLab", "ats": "greenhouse", "slug": "gitlab", "enabled": true},
+    {"company": "Databricks", "ats": "greenhouse", "slug": "databricks", "enabled": true},
+    {"company": "Figma", "ats": "greenhouse", "slug": "figma", "enabled": true},
+    {"company": "Airbnb", "ats": "greenhouse", "slug": "airbnb", "enabled": true},
+    {"company": "Rubrik", "ats": "greenhouse", "slug": "rubrik", "enabled": true},
+    {"company": "Celigo", "ats": "greenhouse", "slug": "celigo", "enabled": true},
+    {"company": "PhonePe", "ats": "greenhouse", "slug": "phonepe", "enabled": true},
+    {"company": "Okta", "ats": "greenhouse", "slug": "okta", "enabled": true},
+    {"company": "Cloudflare", "ats": "greenhouse", "slug": "cloudflare", "enabled": true},
+    {"company": "MongoDB", "ats": "greenhouse", "slug": "mongodb", "enabled": true},
+    {"company": "Elastic", "ats": "greenhouse", "slug": "elastic", "enabled": true},
+    {"company": "CRED", "ats": "lever", "slug": "cred", "enabled": true},
+    {"company": "Meesho", "ats": "lever", "slug": "meesho", "enabled": true},
+    {"company": "Hevo Data", "ats": "lever", "slug": "hevodata", "enabled": true},
+    {"company": "FamPay", "ats": "lever", "slug": "fampay", "enabled": true},
+    {"company": "Plum", "ats": "lever", "slug": "plumhq", "enabled": true},
+    {"company": "Paytm", "ats": "lever", "slug": "paytm", "enabled": true},
+    {"company": "Atlan", "ats": "ashby", "slug": "atlan", "enabled": true},
+    {"company": "Linear", "ats": "ashby", "slug": "linear", "enabled": true},
+    {"company": "Notion", "ats": "ashby", "slug": "notion", "enabled": true},
+    {"company": "OpenAI", "ats": "ashby", "slug": "openai", "enabled": true},
+    {"company": "Vercel", "ats": "ashby", "slug": "vercel", "enabled": true},
+    {"company": "Ramp", "ats": "ashby", "slug": "ramp", "enabled": true},
+    {"company": "Sarvam AI", "ats": "ashby", "slug": "sarvam", "enabled": true},
+    {"company": "Composio", "ats": "ashby", "slug": "composio", "enabled": true},
+    {"company": "Supabase", "ats": "ashby", "slug": "supabase", "enabled": true}
+  ],
+  "notes": "Replaced 9 inactive/404 slugs (BrowserStack, Postman, CleverTap, Groww, Slice, Ather Energy, Unacademy, Dunzo, Retool) with active India-hiring tech companies."
+}
