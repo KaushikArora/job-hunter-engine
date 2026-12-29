@@ -63,6 +63,7 @@ jobs:
           OUTREACH_MODE: ${{ github.event.inputs.mode || 'draft' }}
         run: |
           python run_daily.py --mode "${OUTREACH_MODE}" --limit 15 --send-digest
+          python enrich.py
           python followup.py --mode "${OUTREACH_MODE}"
 
       - name: Remove decoded secrets before commit
@@ -74,7 +75,12 @@ jobs:
           set -euo pipefail
           git config user.name "job-hunter-bot"
           git config user.email "actions@github.com"
-          git add -f data/jobs_tracker.csv data/find_contacts_today.md
+          if [ -f data/jobs_tracker.csv ]; then
+            git add -f data/jobs_tracker.csv
+          fi
+          if [ -f data/find_contacts_today.md ]; then
+            git add -f data/find_contacts_today.md
+          fi
           if git diff --cached --quiet; then
             echo "No tracker changes to commit."
           else
